@@ -1,0 +1,106 @@
+# Kamalish Portfolio - One-shot Reorganization
+# Run from the folder containing all the loose uploaded files.
+# PowerShell 5.1+ (Windows) or PowerShell 7+ (Mac/Linux) — both work.
+
+$ErrorActionPreference = 'Stop'
+$ROOT = (Get-Location).Path
+Write-Host "Working in: $ROOT" -ForegroundColor Cyan
+
+# 1. Create folder structure
+$dirs = @(
+    'website',
+    'website\work\product-wireframes',
+    'website\work\product-decks',
+    'website\work\visual-systems',
+    'website\content',
+    'website\assets\js',
+    'website\assets\css',
+    'website\assets\images',
+    'website\assets\fonts',
+    'cms',
+    'cms\backups',
+    '.vscode'
+)
+foreach ($d in $dirs) {
+    if (-not (Test-Path $d)) {
+        New-Item -ItemType Directory -Path $d -Force | Out-Null
+    }
+}
+
+# 2. Move website files (using -LiteralPath because of spaces in filenames)
+$websiteMoves = [ordered]@{
+    'index 1.html'                  = 'website\index.html'
+    'index 2.html'                  = 'website\work\product-decks\index.html'
+    'index 3.html'                  = 'website\work\product-wireframes\index.html'
+    'index 4.html'                  = 'website\work\visual-systems\index.html'
+    'server fl.js'                  = 'website\server.js'
+    'site.json'                     = 'website\content\site.json'
+    'theme.json'                    = 'website\content\theme.json'
+    'blocks.json'                   = 'website\content\blocks.json'
+    'styles.json'                   = 'website\content\styles.json'
+    'render.js'                     = 'website\assets\js\render.js'
+    'sections.js'                   = 'website\assets\js\sections.js'
+    'theme-core.js'                 = 'website\assets\js\theme-core.js'
+    'theme-apply.js'                = 'website\assets\js\theme-apply.js'
+}
+foreach ($k in $websiteMoves.Keys) {
+    if (Test-Path -LiteralPath $k) {
+        Move-Item -LiteralPath $k -Destination $websiteMoves[$k] -Force
+        Write-Host "  moved  $k  ->  $($websiteMoves[$k])" -ForegroundColor Green
+    } else {
+        Write-Host "  MISSING: $k" -ForegroundColor Yellow
+    }
+}
+
+# 3. Move CMS files
+$cmsMoves = [ordered]@{
+    'index.html' = 'cms\index.html'
+    'server.js'  = 'cms\server.js'
+}
+foreach ($k in $cmsMoves.Keys) {
+    if (Test-Path -LiteralPath $k) {
+        Move-Item -LiteralPath $k -Destination $cmsMoves[$k] -Force
+        Write-Host "  moved  $k  ->  $($cmsMoves[$k])" -ForegroundColor Green
+    } else {
+        Write-Host "  MISSING: $k" -ForegroundColor Yellow
+    }
+}
+
+# 4. Move launch.json
+if (Test-Path -LiteralPath 'launch.json') {
+    Move-Item -LiteralPath 'launch.json' -Destination '.vscode\launch.json' -Force
+    Write-Host "  moved  launch.json  ->  .vscode\launch.json" -ForegroundColor Green
+}
+
+# 5. Delete auto-generated backups and Claude Code settings
+$toDelete = @(
+    'settings.local.json',
+    'site-2026-07-14T15-36-49-606Z.json',
+    'site-2026-07-14T15-37-35-908Z.json',
+    'site-2026-07-14T15-43-49-179Z.json',
+    'site-2026-07-14T18-07-28-735Z.json',
+    'site-2026-07-14T18-07-50-387Z.json',
+    'site-2026-07-14T18-35-26-369Z.json',
+    'site-2026-07-14T18-40-42-839Z.json',
+    'site-2026-07-14T18-41-31-048Z.json',
+    'blocks-2026-07-14T18-34-24-827Z.json',
+    'blocks-2026-07-14T18-43-23-888Z.json',
+    'blocks-2026-07-14T18-46-40-122Z.json',
+    'theme-2026-07-14T16-01-08-431Z.json',
+    'theme-2026-07-14T16-01-54-118Z.json',
+    'theme-2026-07-14T16-04-16-215Z.json',
+    'styles-2026-07-14T18-35-26-375Z.json',
+    'styles-2026-07-14T18-40-42-843Z.json',
+    'styles-2026-07-14T18-41-31-054Z.json'
+)
+foreach ($f in $toDelete) {
+    if (Test-Path -LiteralPath $f) {
+        Remove-Item -LiteralPath $f -Force
+        Write-Host "  deleted  $f" -ForegroundColor DarkGray
+    }
+}
+
+Write-Host ""
+Write-Host "=== Done. Final layout ===" -ForegroundColor Cyan
+Get-ChildItem -Recurse -Depth 3 | Where-Object { -not $_.PSIsContainer } |
+    ForEach-Object { $_.FullName.Substring($ROOT.Length + 1) } | Sort-Object

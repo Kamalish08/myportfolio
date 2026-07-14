@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "background": "#f4f1ec",
+    "surface": "#e9e6e0",
+    "ink": "#000000",
+    "onDark": "#ffffff",
+    "accent": "#000000"
+  },
+  "fonts": {
+    "headingPreset": "playfair",
+    "headingCustom": "",
+    "bodyPreset": "inter",
+    "bodyCustom": ""
+  }
+}

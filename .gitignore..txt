@@ -1,0 +1,16 @@
+# CMS auto-generated backups
+cms/backups/
+
+# Node
+node_modules/
+npm-debug.log
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/launch.json
