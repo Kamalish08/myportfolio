@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const WEBSITE_ROOT = path.join(ROOT, '..', 'website');
+const WEBSITE_ROOT = path.join(ROOT, '..');
 const PORT = process.env.PORT || 4174;
 const HOST = process.env.HOST || '127.0.0.1';
 const CONTENT_FILE = path.join(WEBSITE_ROOT, 'content', 'site.json');

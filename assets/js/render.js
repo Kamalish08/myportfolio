@@ -19,7 +19,7 @@
 (async function () {
   let data;
   try {
-    const res = await fetch('/content/site.json', { cache: 'no-store' });
+    const res = await fetch('./content/site.json', { cache: 'no-store' });
     if (!res.ok) return;
     data = await res.json();
   } catch (e) {

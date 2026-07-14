@@ -11,7 +11,7 @@
 (function () {
   try {
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', '/content/theme.json', false);
+    xhr.open('GET', './content/theme.json', false);
     xhr.send(null);
     if (xhr.status === 200 && window.PloyTheme) {
       window.PloyTheme.apply(document, JSON.parse(xhr.responseText));
